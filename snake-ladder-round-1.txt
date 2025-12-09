@@ -1,0 +1,48 @@
+import random
+
+
+def dice_roll(): # Function returns random value from 1 to 6
+    return int(random.randint(1,6))
+
+def game():
+    players: list[str] = []
+    score_board: dict[str, int] = {}
+
+    for i in range(1, 5):
+        player_name = input('Enter {} player name: '.format(i))
+        players.append(player_name)
+        score_board[player_name] = 0
+
+    print('Starting the game for players: ', players)
+
+    flag = 1
+    while flag:
+        for player in players:
+            print("Player {}'/s turn".format(player))
+            input('Hit enter to roll the dice!')
+
+            # getting dice output
+            dice_output = dice_roll()
+            print('Player {} has got {}'.format(player, str(dice_output)))
+
+            # getting current score of the player
+            current_player_score = score_board[player]
+
+            if dice_output + current_player_score == 16:
+                print('Congratulations {}, you have won the game!!'.format(player))
+                score_board[player] = score_board[player] + dice_output
+                print(score_board)
+                flag = 0
+                break
+
+            elif dice_output + current_player_score > 16:
+                print('Cannot move the player as total crosses 16')
+                continue
+            else:
+                score_board[player] = score_board[player] + dice_output
+        print('Updated score board: ', score_board)
+
+
+if __name__ == '__main__':
+    game()
+
